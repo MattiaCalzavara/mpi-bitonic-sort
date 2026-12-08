@@ -29,7 +29,7 @@
         <img src="assets/scaling.png" width="1200" height="600" alt="Wall time falls from 0.682 seconds at one process to 0.496 at eight. Mean communication rises as the process count increases.">
         <figcaption>Archived strong-scaling benchmark at a fixed input size of 2²⁵ integers. Segment times are means across ranks and may differ in sum from wall time.</figcaption>
       </figure>
-      <div><h2 id="results-title">Results</h2><p>Going from four to eight processes barely reduced wall time in this run. Mean communication time rose from about 54 ms to 155 ms while mean compute time fell. The archived results describe the original implementation and experimental setup.</p></div>
+      <div><h2 id="results-title">Results</h2><p>Going from four to eight processes barely reduced wall time in this run. Mean communication time rose from about 74 ms to 155 ms while mean compute time fell. The archived results describe the original implementation and experimental setup.</p></div>
     </section>
     <section id="method" aria-labelledby="method-title">
       <h2 id="method-title">Method</h2><p>Scatter equal-size blocks, sort them locally, and exchange them in a bitonic network using MPI Sendrecv. At each stage, ranks keep the lower or upper half of the merged block. Gather the result and verify it against a NumPy sort in the small demo.</p>
