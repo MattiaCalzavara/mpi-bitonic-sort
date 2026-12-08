@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" style="--hero:#183659;--accent:#245491">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A distributed sorting implementation in Python and an experiment measuring how communication affects strong scaling.">
+  <title>Distributed bitonic sorting with MPI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="course">
+        <span>Parallel Computing</span>
+        <nav aria-label="Page sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#run">Reproduce</a></nav>
+      </div>
+      <h1>Distributed bitonic sorting with MPI</h1>
+      <p>A distributed sorting implementation in Python and an experiment measuring how communication affects strong scaling.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <dl class="metrics">
+<div class="metric"><dt>integers in the reported run</dt><dd>33.6M</dd></div>
+<div class="metric"><dt>speedup at 8 MPI processes</dt><dd>1.37×</dd></div>
+<div class="metric"><dt>efficiency at 8 MPI processes</dt><dd>17.2%</dd></div>
+    </dl>
+    <section id="results" class="result" aria-labelledby="results-title">
+      <figure>
+        <img src="assets/scaling.png" width="1200" height="600" alt="Wall time falls from 0.682 seconds at one process to 0.496 at eight. Mean communication rises as the process count increases.">
+        <figcaption>Archived strong-scaling benchmark at a fixed input size of 2²⁵ integers. Segment times are means across ranks and may differ in sum from wall time.</figcaption>
+      </figure>
+      <div><h2 id="results-title">Results</h2><p>Going from four to eight processes barely reduced wall time in this run. Mean communication time rose from about 54 ms to 155 ms while mean compute time fell. The archived results describe the original implementation and experimental setup.</p></div>
+    </section>
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2><p>Scatter equal-size blocks, sort them locally, and exchange them in a bitonic network using MPI Sendrecv. At each stage, ranks keep the lower or upper half of the merged block. Gather the result and verify it against a NumPy sort in the small demo.</p>
+    </section>
+    <section id="run" aria-labelledby="run-title">
+      <h2 id="run-title">Reproduce the analysis</h2><p>Install an MPI runtime before the Python dependencies. Use the repository’s benchmark runner to repeat the timing experiment and write your own scaling table.</p>
+      <pre><code>python -m pip install -r requirements.txt
+mpiexec -n 4 python bitonic_sort.py --exponent 12 --verify</code></pre>
+    </section>
+  </main>
+  <footer class="wrap">Mattia Calzavara</footer>
+</body>
+</html>
