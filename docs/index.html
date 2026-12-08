@@ -12,7 +12,7 @@
     <div class="wrap">
       <div class="course">
         <span>Parallel Computing</span>
-        <nav aria-label="Page sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#run">Reproduce</a></nav>
+        <nav aria-label="Page sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#reports">Report</a></nav>
       </div>
       <h1>Distributed bitonic sorting with MPI</h1>
       <p>A distributed sorting implementation in Python and an experiment measuring how communication affects strong scaling.</p>
@@ -34,10 +34,10 @@
     <section id="method" aria-labelledby="method-title">
       <h2 id="method-title">Method</h2><p>Scatter equal-size blocks, sort them locally, and exchange them in a bitonic network using MPI Sendrecv. At each stage, ranks keep the lower or upper half of the merged block. Gather the result and verify it against a NumPy sort in the small demo.</p>
     </section>
-    <section id="run" aria-labelledby="run-title">
-      <h2 id="run-title">Reproduce the analysis</h2><p>Install an MPI runtime before the Python dependencies. Use the repository’s benchmark runner to repeat the timing experiment and write your own scaling table.</p>
-      <pre><code>python -m pip install -r requirements.txt
-mpiexec -n 4 python bitonic_sort.py --exponent 12 --verify</code></pre>
+    <section id="reports" aria-labelledby="reports-title">
+      <h2 id="reports-title">Report and results</h2>
+      <p>The report summarizes the archived experiment on 33.6 million integers, including wall time, communication overhead and efficiency.</p>
+      <p><strong><a href="assets/bitonic-scaling-results.pdf">Strong-scaling results (PDF)</a></strong></p>
     </section>
   </main>
   <footer class="wrap">Mattia Calzavara</footer>
